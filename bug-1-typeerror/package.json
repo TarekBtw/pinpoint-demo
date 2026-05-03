@@ -1,0 +1,7 @@
+{
+  "name": "bug-1-typeerror",
+  "version": "0.0.1",
+  "description": "Pinpoint demo: cart total throws TypeError",
+  "main": "src/cart.js",
+  "scripts": { "start": "node src/cart.js" }
+}
