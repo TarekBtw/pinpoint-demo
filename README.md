@@ -1,13 +1,13 @@
 # Pinpoint Demo
 
-Three small bugs to try the [Pinpoint](https://github.com/YOUR_GH_USERNAME/pinpoint) plugin against.
+Three small bugs to try the [Pinpoint](https://github.com/TarekBtw/pinpoint) plugin against.
 
 ## Setup
 
 Install Pinpoint in Claude Code:
 
 ```bash
-/plugin marketplace add YOUR_GH_USERNAME/pinpoint
+/plugin marketplace add TarekBtw/pinpoint
 /plugin install pinpoint
 ```
 
