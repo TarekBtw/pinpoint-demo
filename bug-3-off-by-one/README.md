@@ -5,10 +5,10 @@
 ```
 0 [0, 1, 2, 3, 4]
 1 [5, 6, 7, 8, 9]
-ValueError: page 2 out of range (max 2)
+2 []
 ```
 
-Page 2 is rejected as out of range, but the upper bound is computed as 2 — internally inconsistent.
+Page 2 returns an empty list silently — but page 2 should be out of range. With 10 items at 5 per page, only pages 0 and 1 are valid. The boundary check is letting page 2 through.
 
 ## Run
 
@@ -18,4 +18,4 @@ python paginate.py
 
 ## Expected root cause
 
-`paginate.py:8` — `last_page = len(items) // per_page` produces 2 for `len=10, per_page=5`, but pages 0 and 1 already cover the whole list. Either the math should be `(len - 1) // per_page` or the comparison should be `>=`.
+`paginate.py:8` — `last_page = len(items) // per_page` produces 2 for `len=10, per_page=5`, but pages 0 and 1 already cover the whole list. Either the math should be `(len - 1) // per_page` (= 1), or the comparison should be `>=`. The check fires for page 3+ ("max 2") but lets page 2 through silently.

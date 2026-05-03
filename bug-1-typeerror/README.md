@@ -3,10 +3,11 @@
 ## Symptom
 
 ```
-TypeError: Cannot read properties of undefined (reading 'SAVE10')
+TypeError: Cannot read properties of undefined (reading 'code')
+    at lineTotal (src/cart.js:9:30)
 ```
 
-(Actually the failure is on the second cart item, which has no `promo`. The error message points at `applyDiscount`'s `PROMOS[code]` access.)
+The second cart item has no `promo`, so `item.promo.code` accesses `.code` on `undefined`.
 
 ## Run
 
@@ -16,4 +17,4 @@ node src/cart.js
 
 ## Expected root cause
 
-`src/cart.js:9` — `lineTotal` passes `item.promo` to `applyDiscount` without checking that the item has a promo. The crash surfaces inside `applyDiscount`, but the missing guard is in `lineTotal`.
+`src/cart.js:9` — `lineTotal` accesses `item.promo.code` without checking that `item.promo` exists. The crash is on the dereference; the missing guard belongs in `lineTotal`.
